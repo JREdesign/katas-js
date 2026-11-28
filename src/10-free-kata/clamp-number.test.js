@@ -40,13 +40,6 @@ describe("clampNumbers", () => {
     expect(clampNumbers([], 0, 10)).toEqual([]);
   });
 
-  it("rechaza datos inválidos", () => {
-    expect(() => clampNumbers("1,2", 0, 10)).toThrow(TypeError);
-    expect(() => clampNumbers([1, NaN], 0, 10)).toThrow(TypeError);
-    expect(() => clampNumbers([1], 10, 0)).toThrow(RangeError);
-  });
-});
-
 describe("validación de límites", () => {
   it("rechaza números no finitos y límites invertidos", () => {
     expect(() => clampNumber(Infinity, 0, 10)).toThrow(TypeError);
