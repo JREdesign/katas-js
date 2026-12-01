@@ -49,4 +49,17 @@ describe("countWords", () => {
     expect(() => countWords(undefined)).toThrow(TypeError);
     expect(() => countWords(42)).toThrow(TypeError);
   });
+  it("cuenta palabras repetidas y con signos de puntuación", () => {
+    expect(countWords("¡Hola, hola mundo!")).toBe(3);
+  });
+
+  it("reconoce espacios Unicode como separadores", () => {
+    expect(countWords("uno\u00a0dos\u2003tres")).toBe(3);
+  });
+
+  it("mantiene el número de palabras después de invertirlas", () => {
+    const text = "  JavaScript   es\t divertido ";
+    expect(countWords(reverseWords(text))).toBe(countWords(text));
+  });
+
 });
