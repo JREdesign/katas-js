@@ -71,4 +71,15 @@ describe("countWords", () => {
     expect(countWords(reverseWords(text))).toBe(countWords(text));
   });
 
+  it("considera las palabras con guiones y apóstrofos como una unidad", () => {
+    expect(countWords("teórico-práctico l'été")).toBe(2);
+  });
+
+  it("cuenta correctamente números y emojis separados por espacios", () => {
+    expect(countWords("123 😀 456")).toBe(3);
+  });
+
+  it("devuelve cero cuando solo hay separadores Unicode", () => {
+    expect(countWords("\u00a0\u2003\r\n")).toBe(0);
+  });
 });
