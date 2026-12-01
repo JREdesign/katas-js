@@ -20,6 +20,14 @@ describe("reverseWords", () => {
     expect(() => reverseWords(null)).toThrow(TypeError);
     expect(() => reverseWords(["hola", "mundo"])).toThrow(TypeError);
   });
+  it("conserva las tildes y la puntuación de cada palabra", () => {
+    expect(reverseWords("¡Hola, qué tal!")).toBe("tal! qué ¡Hola,");
+  });
+
+  it("conserva palabras repetidas y distingue mayúsculas", () => {
+    expect(reverseWords("Sol sol Sol luna")).toBe("luna Sol sol Sol");
+  });
+
 });
 
 describe("countWords", () => {
