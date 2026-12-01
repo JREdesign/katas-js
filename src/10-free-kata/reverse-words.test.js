@@ -20,6 +20,7 @@ describe("reverseWords", () => {
     expect(() => reverseWords(null)).toThrow(TypeError);
     expect(() => reverseWords(["hola", "mundo"])).toThrow(TypeError);
   });
+
   it("conserva las tildes y la puntuación de cada palabra", () => {
     expect(reverseWords("¡Hola, qué tal!")).toBe("tal! qué ¡Hola,");
   });
@@ -28,6 +29,13 @@ describe("reverseWords", () => {
     expect(reverseWords("Sol sol Sol luna")).toBe("luna Sol sol Sol");
   });
 
+  it("recupera el texto normalizado al invertirlo dos veces", () => {
+    expect(reverseWords(reverseWords("  uno   dos\r\ntres "))).toBe("uno dos tres");
+  });
+
+  it("conserva emojis y caracteres no latinos", () => {
+    expect(reverseWords("Hola 🌍 世界")).toBe("世界 🌍 Hola");
+  });
 });
 
 describe("countWords", () => {
@@ -49,6 +57,7 @@ describe("countWords", () => {
     expect(() => countWords(undefined)).toThrow(TypeError);
     expect(() => countWords(42)).toThrow(TypeError);
   });
+
   it("cuenta palabras repetidas y con signos de puntuación", () => {
     expect(countWords("¡Hola, hola mundo!")).toBe(3);
   });
