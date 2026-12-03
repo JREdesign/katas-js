@@ -17,3 +17,16 @@ export function countWords(text) {
   const trimmed = text.trim();
   return trimmed === "" ? 0 : trimmed.split(/\s+/).length;
 }
+
+export function longestWord(text) {
+  if (typeof text !== "string") {
+    throw new TypeError("longestWord: se esperaba una cadena de texto");
+  }
+
+  const trimmed = text.trim();
+  if (trimmed === "") return "";
+
+  return trimmed.split(/\s+/).reduce((longest, word) =>
+    Array.from(word).length > Array.from(longest).length ? word : longest
+  , "");
+}
