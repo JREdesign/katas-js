@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { reverseWords, countWords } from "./reverse-words.js";
+import { reverseWords, countWords, longestWord } from "./reverse-words.js";
 
 describe("reverseWords", () => {
   it("invierte el orden de las palabras", () => {
@@ -81,5 +81,29 @@ describe("countWords", () => {
 
   it("devuelve cero cuando solo hay separadores Unicode", () => {
     expect(countWords("\u00a0\u2003\r\n")).toBe(0);
+  });
+});
+
+describe("longestWord", () => {
+  it("devuelve la palabra más larga", () => {
+    expect(longestWord("Hola mundo JavaScript")).toBe("JavaScript");
+  });
+
+  it("conserva la primera palabra en caso de empate", () => {
+    expect(longestWord("  casa\t luna\n sol ")).toBe("casa");
+  });
+
+  it("devuelve una cadena vacía si no hay palabras", () => {
+    expect(longestWord("")).toBe("");
+    expect(longestWord(" \n\t ")).toBe("");
+  });
+
+  it("cuenta los caracteres Unicode por puntos de código", () => {
+    expect(longestWord("😀😀 sol")).toBe("sol");
+  });
+
+  it("rechaza argumentos que no sean cadenas", () => {
+    expect(() => longestWord(null)).toThrow(TypeError);
+    expect(() => longestWord(42)).toThrow(TypeError);
   });
 });
