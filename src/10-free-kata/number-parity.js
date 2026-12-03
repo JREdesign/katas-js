@@ -9,3 +9,22 @@ export function isEven(number) {
 export function isOdd(number) {
   return !isEven(number);
 }
+
+export function partitionByParity(numbers) {
+  if (!Array.isArray(numbers)) {
+    throw new TypeError("Se esperaba un array de números enteros");
+  }
+
+  const even = [];
+  const odd = [];
+
+  for (const number of numbers) {
+    if (isEven(number)) {
+      even.push(number);
+    } else {
+      odd.push(number);
+    }
+  }
+
+  return { even, odd };
+}
