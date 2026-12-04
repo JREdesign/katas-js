@@ -30,3 +30,16 @@ export function longestWord(text) {
     Array.from(word).length > Array.from(longest).length ? word : longest
   , "");
 }
+
+export function shortestWord(text) {
+  if (typeof text !== "string") {
+    throw new TypeError("shortestWord: se esperaba una cadena de texto");
+  }
+
+  const trimmed = text.trim();
+  if (trimmed === "") return "";
+
+  return trimmed.split(/\s+/).reduce((shortest, word) =>
+    Array.from(word).length < Array.from(shortest).length ? word : shortest
+  );
+}
