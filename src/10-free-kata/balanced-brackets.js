@@ -22,3 +22,25 @@ export function hasBalancedBrackets(text) {
 
   return pending.length === 0;
 }
+
+// Devuelve la profundidad máxima o null si los delimitadores no están equilibrados.
+export function maxBracketDepth(text) {
+  if (typeof text !== "string") {
+    throw new TypeError("maxBracketDepth: text debe ser un string");
+  }
+  if (!hasBalancedBrackets(text)) return null;
+
+  let depth = 0;
+  let maxDepth = 0;
+
+  for (const char of text) {
+    if ("([{".includes(char)) {
+      depth++;
+      maxDepth = Math.max(maxDepth, depth);
+    } else if (")]}".includes(char)) {
+      depth--;
+    }
+  }
+
+  return maxDepth;
+}
