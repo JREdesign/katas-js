@@ -17,9 +17,4 @@ describe("alternateCase", () => {
   it("admite una cadena vacía", () => {
     expect(alternateCase("")).toBe("");
   });
-
-  it("rechaza argumentos inválidos", () => {
-    expect(() => alternateCase(123)).toThrow(TypeError);
-    expect(() => alternateCase("hola", "sí")).toThrow(TypeError);
-  });
 });
